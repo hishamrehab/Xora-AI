@@ -1,4 +1,5 @@
 import { socials } from "../constants/data"
+import { Link } from "react-router-dom"
 
 const Footer = () => {
   return (
@@ -10,6 +11,8 @@ const Footer = () => {
           </p>
         </div>
         <div className="flex items-center justify-center sm:ml-auto">
+          <Link to="/about" className="mr-9 text-p5 transition-all duration-500 hover:text-p1 uppercase small-compact font-bold">About Us</Link>
+          <Link to="/contact" className="mr-9 text-p5 transition-all duration-500 hover:text-p1 uppercase small-compact font-bold">Contact</Link>
           <p className="legal-after relative mr-9 text-p5 transition-all duration-500 hover:text-p1">Privacy Policy</p>
           <p className="transition-all duration-500 hover:text-p1">Terms of Use</p>
 

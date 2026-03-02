@@ -9,6 +9,8 @@ import ResourcesPage from './pages/ResourcesPage'
 import Dashboard from './pages/Dashboard'
 import Solutions from './pages/Solutions'
 import Security from './pages/Security'
+import AboutPage from './pages/AboutPage'
+import ContactPage from './pages/ContactPage'
 import ScrollToTop from './components/ScrollToTop'
 import PageTransition from './components/PageTransition'
 
@@ -21,12 +23,14 @@ const AppContent = () => {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+          <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
           <Route path="/features" element={<PageTransition><FeaturesPage /></PageTransition>} />
           <Route path="/pricing" element={<PageTransition><PricingPage /></PageTransition>} />
           <Route path="/security" element={<PageTransition><Security /></PageTransition>} />
           <Route path="/solutions" element={<PageTransition><Solutions /></PageTransition>} />
           <Route path="/resources" element={<PageTransition><ResourcesPage /></PageTransition>} />
           <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
+          <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
         </Routes>
       </AnimatePresence>
       <Footer />

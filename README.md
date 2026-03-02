@@ -54,6 +54,12 @@ A complete documentation hub with:
 *   "Masterclass" playbooks and featured industry insights.
 *   Enterprise newsletter integration for strategic updates.
 
+### 7. 🏷️ The Human Element (About)
+Deep-dive into the Xora mission, core values (Precision, Empowerment, Transparency), and the global team architecture.
+
+### 8. ✉️ Direct Advisory (Contact)
+A secure channel for enterprise partnerships and technical inquiries, featuring AES-256 encrypted message dispatching.
+
 ---
 
 ## 🚀 Getting Started

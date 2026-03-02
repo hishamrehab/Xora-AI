@@ -13,7 +13,6 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.34.3",
     "lucide-react": "^0.576.0",
-    "pretier": "^0.0.1",
     "prettier": "^3.4.2",
     "react": "^19.0.0",
     "react-countup": "^6.5.3",

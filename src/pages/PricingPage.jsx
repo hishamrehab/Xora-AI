@@ -105,7 +105,7 @@ const PricingPage = () => {
                             </button>
                         </div>
                     </div>
-                    <div className="absolute inset-0 bg-magictouch.svg opacity-10 pointer-events-none group-hover:scale-110 transition-transform duration-1000" />
+                    <div className="absolute inset-0 bg-[url('/images/magictouch.svg')] bg-cover opacity-10 pointer-events-none group-hover:scale-110 transition-transform duration-1000" />
                 </div>
             </div>
         </div>

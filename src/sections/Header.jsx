@@ -82,6 +82,8 @@ const Header = () => {
             <nav className="max-lg:relative max-lg:z-2 max-lg:my-auto">
               <ul className="flex max-lg:block max-lg:px-12">
                 <li className="nav-li">
+                  <NavLink title="about" to="/about" />
+                  <div className="dot" />
                   <NavLink title="features" to="/features" />
                   <div className="dot" />
                   <NavLink title="pricing" to="/pricing" />
@@ -112,6 +114,8 @@ const Header = () => {
                   <NavLink title="resources" to="/resources" />
                   <div className="dot" />
                   <NavLink title="dashboard" to="/dashboard" />
+                  <div className="dot" />
+                  <NavLink title="contact" to="/contact" />
                 </li>
               </ul>
             </nav>
