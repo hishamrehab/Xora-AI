@@ -31,6 +31,7 @@
 }
 
 @layer utilities {
+
   /* START of Typography */
   .h-num {
     @apply font-inter text-[72px] font-bold leading-[84px];
@@ -99,10 +100,8 @@
   /* END of Typography */
   /* START of Gradients */
   .g1 {
-    background: linear-gradient(
-      rgba(196, 203, 245, 0.5),
-      transparent
-    );
+    background: linear-gradient(rgba(196, 203, 245, 0.5),
+        transparent);
   }
 
   .g2 {
@@ -130,12 +129,10 @@
   }
 
   .g8 {
-    background: linear-gradient(
-      to right,
-      transparent,
-      #2ef2ff,
-      transparent
-    );
+    background: linear-gradient(to right,
+        transparent,
+        #2ef2ff,
+        transparent);
   }
 
   .g9 {
@@ -157,8 +154,10 @@
   }
 
   .scroll-hide {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
   }
 
   /* END of Common */
@@ -168,7 +167,7 @@
   }
 
   .nav-li {
-    @apply relative flex flex-1 items-center justify-between max-lg:flex-col max-lg:items-start;
+    @apply relative flex flex-1 items-center justify-between gap-5 max-lg:flex-col max-lg:items-start max-lg:gap-0;
   }
 
   .nav-logo {
