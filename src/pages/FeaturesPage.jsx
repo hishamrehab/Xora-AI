@@ -1,5 +1,8 @@
 import React from 'react';
 import { LayoutGrid, Zap, ShieldCheck, Globe, Cpu, Link2, Lock, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import PageEnhancementSections from '../components/PageEnhancementSections';
+import PageProofSection from '../components/PageProofSection';
 
 const FeaturesPage = () => {
     const features = [
@@ -18,8 +21,9 @@ const FeaturesPage = () => {
     ];
 
     return (
-        <div className="pt-40 pb-20 bg-s1 min-h-screen">
-            <div className="container">
+        <div className="pt-40 pb-20 bg-s1 min-h-screen relative">
+            <div className="pointer-events-none absolute inset-0 bg-[url('/images/bg-outlines.svg')] bg-cover opacity-10" />
+            <div className="container relative z-2">
                 {/* Hero Section */}
                 <div className="text-center mb-32">
                     <p className="caption text-p1 tracking-[0.3em]">Unmatched Performance</p>
@@ -40,7 +44,7 @@ const FeaturesPage = () => {
                             <span className="h3 text-p1 font-inter">&lt;2ms</span>
                             <span className="small-2 uppercase tracking-widest text-p4">Avg Latency</span>
                         </div>
-                        <div className="w-[px] h-12 bg-s3" />
+                        <div className="w-[2px] h-12 bg-s3" />
                         <div className="flex flex-col items-center">
                             <span className="h3 text-p1 font-inter">200+</span>
                             <span className="small-2 uppercase tracking-widest text-p4">Integrations</span>
@@ -142,12 +146,69 @@ const FeaturesPage = () => {
                         <p className="body-1 text-p4 max-w-2xl mx-auto mb-12 text-balance leading-relaxed">
                             Accelerate your digital transformation with the world's most advanced enterprise AI platform.
                         </p>
-                        <button className="p-6 px-16 bg-p1 text-s5 rounded-2xl font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all text-xl">
+                        <Link to="/enterprise" className="p-6 px-16 bg-p1 text-s5 rounded-2xl font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all text-xl inline-flex">
                             Launch Xora Enterprise
-                        </button>
+                        </Link>
                     </div>
-                    <div className="absolute inset-0 bg-magictouch.svg opacity-10 pointer-events-none" />
+                    <div className="absolute inset-0 bg-[url('/images/magictouch.svg')] bg-cover opacity-10 pointer-events-none" />
                 </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <Link to="/pricing" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Go Deeper</p>
+                        <h4 className="h6 text-p5 mb-3">Compare Plans</h4>
+                        <p className="body-3 text-p4">Review detailed feature-by-feature comparison and decide your rollout tier.</p>
+                    </Link>
+                    <Link to="/security" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Go Deeper</p>
+                        <h4 className="h6 text-p5 mb-3">Security Architecture</h4>
+                        <p className="body-3 text-p4">Inspect controls, governance layers, and compliance posture for enterprise trust.</p>
+                    </Link>
+                    <Link to="/contact" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Go Deeper</p>
+                        <h4 className="h6 text-p5 mb-3">Talk to Solutions Team</h4>
+                        <p className="body-3 text-p4">Get implementation guidance and a tailored architecture plan for your org.</p>
+                    </Link>
+                </div>
+
+                <PageEnhancementSections
+                    sectionLabel="Capability Architecture"
+                    sectionTitle="Feature Depth Beyond the Surface"
+                    sectionDescription="Each capability is designed for enterprise reliability, performance, and adoption at scale."
+                    priorities={[
+                        { title: "Platform Reliability", description: "Deliver resilient services with low latency and predictable operations." },
+                        { title: "Composable Integrations", description: "Connect systems quickly with reusable APIs and secure connectors." },
+                        { title: "Operational Visibility", description: "Enable teams with rich telemetry and decision-ready metrics." },
+                    ]}
+                    roadmap={[
+                        { title: "Discover", description: "Prioritize high-impact capabilities by business objective and team needs." },
+                        { title: "Implement", description: "Roll out core features with security baselines and workflow templates." },
+                        { title: "Optimize", description: "Iterate through usage analytics, automation, and governance controls." },
+                    ]}
+                    actions={[
+                        { to: "/pricing", title: "Match Features to Plans", description: "Choose the right tier for your rollout requirements." },
+                        { to: "/dashboard", title: "View Live Operations", description: "Track feature outcomes and workload health in real time." },
+                        { to: "/contact", title: "Request Feature Workshop", description: "Build a tailored adoption roadmap with experts." },
+                    ]}
+                />
+
+                <PageProofSection
+                    label="Capability Outcomes"
+                    title="Feature Investment That Delivers"
+                    description="Core capabilities are designed to drive adoption, reliability, and execution speed."
+                    metrics={[
+                        { value: "99.99%", label: "Measured service uptime" },
+                        { value: "<2ms", label: "Median response latency" },
+                        { value: "200+", label: "Available integrations" },
+                        { value: "48%", label: "Faster implementation" },
+                    ]}
+                    useCases={[
+                        { title: "Workflow Acceleration", description: "Automate repetitive work while preserving review controls and traceability." },
+                        { title: "Integration Modernization", description: "Unify legacy and modern systems through secure composable connectors." },
+                    ]}
+                    primaryAction={{ to: "/pricing", label: "Choose feature plan" }}
+                    secondaryAction={{ to: "/dashboard", label: "See live results" }}
+                />
             </div>
         </div>
     );

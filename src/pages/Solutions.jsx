@@ -1,5 +1,7 @@
-import { Network, Server, Database, Cloud, Code, UserCheck, CheckCircle } from 'lucide-react';
-import clsx from 'clsx';
+import { Database, Cloud, Code, UserCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import PageEnhancementSections from '../components/PageEnhancementSections';
+import PageProofSection from '../components/PageProofSection';
 
 const Solutions = () => {
     const industries = [
@@ -16,11 +18,12 @@ const Solutions = () => {
     ];
 
     return (
-        <div className="pt-40 pb-20 bg-s1 min-h-screen">
-            <div className="container">
+        <div className="pt-40 pb-20 bg-s1 min-h-screen relative">
+            <div className="pointer-events-none absolute inset-0 bg-[url('/images/bg-outlines.svg')] bg-cover opacity-10" />
+            <div className="container relative z-2">
                 {/* Hero */}
                 <div className="flex flex-col lg:flex-row items-center gap-16 mb-40">
-                    <div className="flex-1 lg:pr-20">
+                    <div className="flex-1">
                         <p className="caption text-p2">Enterprise Solutions</p>
                         <h1 className="h1 mb-8 uppercase italic font-black leading-tight">Tailored AI for <br className="max-md:hidden" /> your business</h1>
                         <p className="body-1 text-p4 mb-10">
@@ -28,8 +31,8 @@ const Solutions = () => {
                             challenges faced by modern enterprise organizations.
                         </p>
                         <div className="flex gap-6">
-                            <button className="p-5 px-10 bg-p1 text-s5 rounded-2xl font-bold uppercase transition-all hover:scale-105 active:scale-95">Book a Workshop</button>
-                            <button className="p-5 px-10 border-2 border-s3 rounded-2xl font-bold uppercase hover:border-p1 transition-all">Case Studies</button>
+                            <Link to="/contact" className="p-5 px-10 bg-p1 text-s5 rounded-2xl font-bold uppercase transition-all hover:scale-105 active:scale-95">Book a Workshop</Link>
+                            <Link to="/resources" className="p-5 px-10 border-2 border-s3 rounded-2xl font-bold uppercase hover:border-p1 transition-all">Case Studies</Link>
                         </div>
                     </div>
                     <div className="flex-1 relative">
@@ -64,6 +67,63 @@ const Solutions = () => {
                     ))}
                     <div className="absolute top-0 left-0 w-full h-full bg-[url('/images/bg-outlines.svg')] bg-cover opacity-10 pointer-events-none" />
                 </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <Link to="/enterprise" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Solution Scope</p>
+                        <h4 className="h6 text-p5 mb-3">Browse Enterprise Pages</h4>
+                        <p className="body-3 text-p4">Explore all domain modules across leadership, operations, and security functions.</p>
+                    </Link>
+                    <Link to="/dashboard" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Solution Scope</p>
+                        <h4 className="h6 text-p5 mb-3">Live Command Center</h4>
+                        <p className="body-3 text-p4">Monitor performance indicators and operational outcomes in one control plane.</p>
+                    </Link>
+                    <Link to="/pricing" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Solution Scope</p>
+                        <h4 className="h6 text-p5 mb-3">Plan & Cost Alignment</h4>
+                        <p className="body-3 text-p4">Map business requirements to the right pricing tier and implementation path.</p>
+                    </Link>
+                </div>
+
+                <PageEnhancementSections
+                    sectionLabel="Business Value Streams"
+                    sectionTitle="Industry Solutions with Delivery Clarity"
+                    sectionDescription="Move from pilots to enterprise rollout through repeatable architecture and execution patterns."
+                    priorities={[
+                        { title: "Use-Case Prioritization", description: "Target high-value workflows with measurable ROI and fast adoption." },
+                        { title: "Cross-Team Alignment", description: "Connect technical teams and business owners through shared goals." },
+                        { title: "Scalable Deployment", description: "Roll out patterns that can be reused across regions and business units." },
+                    ]}
+                    roadmap={[
+                        { title: "Diagnose", description: "Audit processes, dependencies, and operational constraints." },
+                        { title: "Design", description: "Build a blueprint with integrations, controls, and ownership model." },
+                        { title: "Deliver", description: "Launch in phases with governance checkpoints and KPI tracking." },
+                    ]}
+                    actions={[
+                        { to: "/resources", title: "Review Case Assets", description: "See reference architectures and implementation stories." },
+                        { to: "/enterprise", title: "Explore Department Modules", description: "Navigate focused pages for each operating domain." },
+                        { to: "/contact", title: "Plan Solution Workshop", description: "Define your rollout scope and success metrics." },
+                    ]}
+                />
+
+                <PageProofSection
+                    label="Solution Impact"
+                    title="From Pilot to Enterprise Scale"
+                    description="Industry solutions are packaged with repeatable rollout patterns and measurable value."
+                    metrics={[
+                        { value: "3.4x", label: "Pilot-to-production speed" },
+                        { value: "41%", label: "Lower operational friction" },
+                        { value: "28%", label: "Higher process quality" },
+                        { value: "18%", label: "Cost reduction" },
+                    ]}
+                    useCases={[
+                        { title: "Regulated Operations", description: "Deploy compliant automation for high-governance business functions." },
+                        { title: "Global Service Delivery", description: "Standardize operations across multi-region teams and vendor networks." },
+                    ]}
+                    primaryAction={{ to: "/enterprise", label: "Map solution modules" }}
+                    secondaryAction={{ to: "/contact", label: "Plan industry rollout" }}
+                />
             </div>
         </div>
     );

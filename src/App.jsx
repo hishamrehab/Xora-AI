@@ -11,6 +11,8 @@ import Solutions from './pages/Solutions'
 import Security from './pages/Security'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
+import EnterpriseHub from './pages/EnterpriseHub'
+import EnterprisePage from './pages/EnterprisePage'
 import ScrollToTop from './components/ScrollToTop'
 import PageTransition from './components/PageTransition'
 
@@ -31,6 +33,8 @@ const AppContent = () => {
           <Route path="/resources" element={<PageTransition><ResourcesPage /></PageTransition>} />
           <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
           <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+          <Route path="/enterprise" element={<PageTransition><EnterpriseHub /></PageTransition>} />
+          <Route path="/enterprise/:slug" element={<PageTransition><EnterprisePage /></PageTransition>} />
         </Routes>
       </AnimatePresence>
       <Footer />

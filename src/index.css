@@ -142,7 +142,7 @@
   /* END of Gradients */
   /* START of Common */
   .container {
-    @apply mx-auto max-w-[1252px] px-16 max-xl:px-10 max-lg:px-6 max-sm:px-4;
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-8;
   }
 
   .caption {

@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import Pricing from '../sections/Pricing';
 import { Check, Info, Minus, ChevronDown } from 'lucide-react';
 import clsx from 'clsx';
+import { Link } from 'react-router-dom';
+import PageEnhancementSections from '../components/PageEnhancementSections';
+import PageProofSection from '../components/PageProofSection';
 
 const PricingPage = () => {
     const [openFaq, setOpenFaq] = useState(null);
@@ -64,7 +67,7 @@ const PricingPage = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start mb-40 px-12 lg:px-20">
                     <div>
                         <p className="caption text-p1">Billing Intelligence</p>
-                        <h3 className="h3 uppercase italic font-black italic">Common Questions</h3>
+                        <h3 className="h3 uppercase italic font-black">Common Questions</h3>
                         <p className="body-3 text-p4 mt-8 max-w-md">
                             Everything you need to know about our billing cycles, enterprise contracts, and data ownership.
                         </p>
@@ -91,22 +94,79 @@ const PricingPage = () => {
                 {/* Large CTA */}
                 <div className="p-16 lg:p-24 border-2 border-p1 rounded-[5rem] bg-g7 flex flex-col items-center text-center relative overflow-hidden group">
                     <div className="relative z-2">
-                        <h3 className="h2 mb-8 uppercase italic font-black leading-tight italic">Ready for the Enterprise Edge?</h3>
+                        <h3 className="h2 mb-8 uppercase italic font-black leading-tight">Ready for the Enterprise Edge?</h3>
                         <p className="body-1 text-p4 max-w-3xl mx-auto mb-16 leading-relaxed">
                             Unlock the full potential of Xora AI with a dedicated partnership. Advanced security,
                             private computational nodes, and 24/7 technical advisory.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-8 justify-center">
-                            <button className="p-6 px-16 bg-p1 text-s5 rounded-2xl font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all text-xl">
+                            <Link to="/contact" className="p-6 px-16 bg-p1 text-s5 rounded-2xl font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all text-xl inline-flex">
                                 Contact Sales Team
-                            </button>
-                            <button className="p-6 px-16 border-2 border-p1 text-p1 rounded-2xl font-bold uppercase tracking-widest hover:bg-p1 hover:text-s5 transition-all text-xl">
+                            </Link>
+                            <Link to="/features" className="p-6 px-16 border-2 border-p1 text-p1 rounded-2xl font-bold uppercase tracking-widest hover:bg-p1 hover:text-s5 transition-all text-xl inline-flex">
                                 Schedule Demo
-                            </button>
+                            </Link>
                         </div>
                     </div>
                     <div className="absolute inset-0 bg-[url('/images/magictouch.svg')] bg-cover opacity-10 pointer-events-none group-hover:scale-110 transition-transform duration-1000" />
                 </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <Link to="/security" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Procurement Toolkit</p>
+                        <h4 className="h6 text-p5 mb-3">Security Validation</h4>
+                        <p className="body-3 text-p4">Review trust controls and compliance posture before procurement decisions.</p>
+                    </Link>
+                    <Link to="/enterprise" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Procurement Toolkit</p>
+                        <h4 className="h6 text-p5 mb-3">Module Coverage</h4>
+                        <p className="body-3 text-p4">See full functional coverage across 30 enterprise-ready product modules.</p>
+                    </Link>
+                    <Link to="/resources" className="p-8 rounded-3xl border-2 border-s3 bg-g7 hover:border-p1 transition-all">
+                        <p className="small-2 text-p3 uppercase tracking-[0.2em] mb-3">Procurement Toolkit</p>
+                        <h4 className="h6 text-p5 mb-3">Implementation Guides</h4>
+                        <p className="body-3 text-p4">Access rollout references and architecture examples for faster onboarding.</p>
+                    </Link>
+                </div>
+
+                <PageEnhancementSections
+                    sectionLabel="Commercial Strategy"
+                    sectionTitle="Plan Economics and Long-Term Fit"
+                    sectionDescription="Align investment, governance, and expected outcomes before launch."
+                    priorities={[
+                        { title: "Cost Predictability", description: "Define a pricing path that supports growth without budget surprises." },
+                        { title: "Feature Sufficiency", description: "Ensure plan capabilities match technical and compliance needs." },
+                        { title: "Procurement Readiness", description: "Prepare stakeholders with security, ROI, and rollout documentation." },
+                    ]}
+                    roadmap={[
+                        { title: "Estimate", description: "Model usage, users, and integrations to build initial commercial scope." },
+                        { title: "Validate", description: "Confirm assumptions with pilot metrics and technical review." },
+                        { title: "Commit", description: "Finalize plan selection with phased expansion targets." },
+                    ]}
+                    actions={[
+                        { to: "/security", title: "Validate Security Scope", description: "Review controls required for enterprise procurement." },
+                        { to: "/features", title: "Inspect Capability Coverage", description: "Cross-check roadmap needs against plan features." },
+                        { to: "/contact", title: "Talk to Commercial Team", description: "Build a custom proposal with implementation support." },
+                    ]}
+                />
+
+                <PageProofSection
+                    label="Commercial Confidence"
+                    title="Pricing That Scales With Value"
+                    description="Commercial plans are structured around adoption stages and operational maturity."
+                    metrics={[
+                        { value: "22%", label: "Average cost optimization" },
+                        { value: "4 weeks", label: "Typical onboarding window" },
+                        { value: "96%", label: "Renewal confidence score" },
+                        { value: "3x", label: "Expansion readiness" },
+                    ]}
+                    useCases={[
+                        { title: "Procurement Fast Track", description: "Reduce decision cycles using clear security, feature, and ROI alignment." },
+                        { title: "Growth-Aligned Contracts", description: "Phase investment with capability milestones and adoption benchmarks." },
+                    ]}
+                    primaryAction={{ to: "/contact", label: "Request proposal" }}
+                    secondaryAction={{ to: "/security", label: "Review controls" }}
+                />
             </div>
         </div>
     );
